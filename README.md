@@ -55,7 +55,7 @@ Use a table compatible with the current code:
 CREATE TABLE movements (
   id UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY,
   description NVARCHAR(255) NOT NULL,
-  amount FLOAT NOT NULL,
+  amount NUMERIC(18, 2) NOT NULL,
   createdAt DATETIME NOT NULL DEFAULT GETDATE()
 );
 ```
@@ -108,8 +108,3 @@ go run . list
 
 - This is a learning project and still under active development.
 - Some command descriptions/messages are currently in Portuguese in code and may be standardized to English later.
-
----
-
-If you want, the next step can be implementing `delete` with an `--id` flag and then adding a proper `summary` command with totals for income vs expenses.
-
